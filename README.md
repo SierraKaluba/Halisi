@@ -10,7 +10,7 @@ Application mobile de démonstration pour présenter un projet d’entreprise et
 | --- | --- |
 | `HALISI-Finance/frontend/` | Application Expo pour Android, iOS et web. Le mode mock est activé par défaut. |
 | `HALISI-Finance/proxy/` | Proxy Express facultatif qui garde la clé HALISI côté serveur. |
-| `HALISI-Finance/backend/` | Emplacement prévu pour le backend du produit. Il ne contient actuellement que `requirements.txt` : aucune API FastAPI applicative n’est encore implémentée. |
+| `HALISI-Finance/backend/` | API FastAPI, modèles SQLAlchemy, migrations Alembic et tests. |
 | `HALISI-Finance/halisi.ts` | Exemple de requêtes et de réponses de l’API HALISI. |
 | `HALISI-Finance/Halisi_Finance_API_Guide_FR_Lubumbashi.pdf` | Guide de référence de l’API fournisseur. |
 | `HALISI-Finance/Architecture.png` | Schéma d’architecture fourni. |
@@ -20,7 +20,7 @@ Application mobile de démonstration pour présenter un projet d’entreprise et
 - Git pour cloner le dépôt.
 - Node.js LTS et npm pour le frontend et le proxy. Vérifiez avec `node --version` et `npm --version`.
 - Expo Go sur un téléphone pour essayer rapidement l’application, ou Android Studio/émulateur Android. Xcode est nécessaire pour créer une application iOS localement sur macOS.
-- Python 3.11 ou ultérieur uniquement si vous travaillez sur le futur backend Python.
+- Python 3.11 ou ultérieur pour le backend FastAPI.
 - Une clé API HALISI uniquement pour tester les appels réels. Elle ne doit jamais être partagée ni ajoutée à Git.
 
 ## Installation du frontend
@@ -69,14 +69,7 @@ Remplacez l’adresse d’exemple par l’adresse joignable depuis votre apparei
 
 ## Utiliser le backend Python
 
-Le dossier `backend/` n’a pas encore de point d’entrée FastAPI. Il n’est donc pas possible de démarrer une API applicative Python à ce stade. Après l’ajout du serveur, un environnement virtuel pourra être créé ainsi :
-
-```bash
-cd HALISI-Finance/backend
-python -m venv .venv
-```
-
-Activez-le (`.venv\\Scripts\\Activate.ps1` sous PowerShell, `source .venv/bin/activate` sous macOS/Linux), puis installez les dépendances avec `python -m pip install -r requirements.txt`. Les commandes de lancement dépendront du futur module d’application.
+Le backend gère les profils utilisateurs, projets et demandes de financement avec persistance SQLite et migrations Alembic. Suivez [`HALISI-Finance/backend/README.md`](HALISI-Finance/backend/README.md) pour l’installation, le lancement, les routes et les tests. Après démarrage, la documentation interactive est sur `/docs`.
 
 ## Fonctionnalités présentes
 
