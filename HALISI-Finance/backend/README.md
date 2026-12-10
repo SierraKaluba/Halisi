@@ -18,6 +18,8 @@ uvicorn app.main:app --reload
 
 L’API écoute sur `http://127.0.0.1:8000`, la documentation sur `http://127.0.0.1:8000/docs`. SQLite écrit `halisi.db` dans le répertoire backend et conserve les données entre redémarrages. Pour PostgreSQL, définir `DATABASE_URL` dans l’environnement et installer le pilote adapté.
 
+Pour connecter le frontend, copiez `frontend/.env.example` vers `frontend/.env`, mettez `EXPO_PUBLIC_USE_BACKEND=true` et définissez `EXPO_PUBLIC_BACKEND_URL`. Sur un téléphone physique, utilisez l'adresse IP locale de l'ordinateur. Les données utilisateur, projets et demandes sont alors écrites dans l'API FastAPI; le mode local reste disponible en remettant le réglage à `false`. Les profils API servent uniquement d'identifiant de propriétaire et ne fournissent pas d'authentification. La clé HALISI se configure séparément dans `proxy/.env`, jamais dans `frontend/.env`.
+
 ## Configuration
 
 `DATABASE_URL` et `CORS_ORIGINS` sont lus depuis l’environnement ou le fichier `.env` ignoré par Git. `CORS_ORIGINS` accepte les origines exactes séparées par des virgules. Les identifiants de production doivent venir de l’environnement de déploiement ou d’un gestionnaire de secrets. L’application ne journalise ni corps de requête ni configuration.

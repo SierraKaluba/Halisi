@@ -29,6 +29,7 @@ class ProjectCreate(BaseModel):
     name: Name
     description: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=5000)]
     sector: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+    amount: Decimal = Field(default=0, ge=0, max_digits=12, decimal_places=2)
 
 
 class ProjectRead(ORMModel):
@@ -37,6 +38,7 @@ class ProjectRead(ORMModel):
     name: str
     description: str
     sector: str
+    amount: Decimal
     created_at: datetime
 
 
@@ -46,6 +48,8 @@ class FundingRequestCreate(BaseModel):
     amount: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
     currency: Annotated[str, StringConstraints(pattern=r"^[A-Z]{3}$")] = "USD"
     purpose: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+    risk_level: Literal["low", "medium", "high"] = "medium"
+    interest_rate: Annotated[str, StringConstraints(max_length=30)] = "—"
 
 
 class FundingRequestRead(ORMModel):
@@ -55,6 +59,8 @@ class FundingRequestRead(ORMModel):
     amount: Decimal
     currency: str
     purpose: str
+    risk_level: Literal["low", "medium", "high"]
+    interest_rate: str
     status: Literal["pending", "under_review", "approved", "rejected"]
     created_at: datetime
 

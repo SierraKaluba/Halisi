@@ -1,0 +1,3 @@
+# Secrets and per-machine configuration
+/participant-009-halisi-api-integration/api_key.txt
+/proxy/.env

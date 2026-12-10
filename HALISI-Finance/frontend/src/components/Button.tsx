@@ -5,4 +5,4 @@ export function Button({ title, onPress, disabled, busy, secondary }: { title: s
     {busy ? <ActivityIndicator color={secondary ? '#16734b' : '#fff'} /> : <Text style={[styles.text, secondary && styles.secondaryText]}>{title}</Text>}
   </Pressable>;
 }
-const styles = StyleSheet.create({ button: { backgroundColor: '#16734b', minHeight: 54, paddingHorizontal: 20, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginVertical: 7 }, secondary: { backgroundColor: '#edf6f1', borderWidth: 1, borderColor: '#cfe5d8' }, disabled: { opacity: 0.55 }, pressed: { opacity: 0.82 }, text: { color: '#fff', fontWeight: '700', fontSize: 16 }, secondaryText: { color: '#16734b' } });
+const styles = StyleSheet.create({ button: { backgroundColor: '#16734b', minHeight: 48, paddingHorizontal: 18, borderRadius: 11, alignItems: 'center', justifyContent: 'center', marginVertical: 5 }, secondary: { backgroundColor: '#edf6f1', borderWidth: 1, borderColor: '#cfe5d8' }, disabled: { opacity: 0.55 }, pressed: { opacity: 0.82 }, text: { color: '#fff', fontWeight: '800', fontSize: 14 }, secondaryText: { color: '#16734b' } });
